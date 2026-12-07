@@ -16,7 +16,7 @@
         peers | default([]) + [{
           "name": item,
           "id": hostvars[item].id,
-          "wireguard_endpoint": hostvars[item].wireguard_endpoint_ipv4,
+          "wireguard_endpoint": hostvars[item].wireguard_endpoint_ipv6,
           "wireguard_address": hostvars[item].wireguard.address,
           "wireguard_public_key": hostvars[item].wireguard_public_key,
         }]

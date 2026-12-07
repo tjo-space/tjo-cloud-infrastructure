@@ -36,6 +36,7 @@
   ansible.builtin.systemd:
     name: systemd-networkd
     state: reloaded
+    enabled: true
 
 - name: FIREWALL - Define internal zone wireguard (for peers and wg0)
   ansible.posix.firewalld:
