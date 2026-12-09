@@ -160,6 +160,9 @@ resource "helm_release" "monitoring" {
       enabled   = true
       collector = "metrics-collector"
     }
+    prometheusMetricsReceiver = {
+      enabled = true
+    }
     annotationAutodiscovery = {
       enabled   = true
       collector = "metrics-collector"
