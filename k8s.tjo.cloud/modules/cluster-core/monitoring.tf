@@ -44,6 +44,85 @@ resource "helm_release" "kube-state-metrics" {
   })]
 }
 
+resource "kubernetes_deployment_v1" "pushgateway" {
+  metadata {
+    name      = "pushgateway"
+    namespace = kubernetes_namespace.monitoring-system.metadata[0].name
+    labels = {
+      "app.kubernetes.io/name" = "pushgateway"
+    }
+    annotations = {
+      "k8s.grafana.com/scrape" = "true"
+    }
+  }
+  spec {
+    replicas = 1
+    selector {
+      match_labels = {
+        "app.kubernetes.io/name" = "pushgateway"
+      }
+    }
+    template {
+      metadata {
+        labels = {
+          "app.kubernetes.io/name" = "pushgateway"
+        }
+      }
+      spec {
+        container {
+          image = "docker.io/prom/pushgateway:v1.11.5"
+          name  = "pushgateway"
+          resources {
+            limits = {
+              cpu    = "500m"
+              memory = "512Mi"
+            }
+            requests = {
+              cpu    = "50m"
+              memory = "50Mi"
+            }
+          }
+          port {
+            name           = "http"
+            container_port = "9091"
+          }
+          liveness_probe {
+            http_get {
+              path = "/-/healthy"
+              port = "http"
+            }
+          }
+          readiness_probe {
+            http_get {
+              path = "/-/ready"
+              port = "http"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+resource "kubernetes_service_v1" "pushgateway" {
+  metadata {
+    name      = "pushgateway"
+    namespace = kubernetes_namespace.monitoring-system.metadata[0].name
+  }
+  spec {
+    selector = {
+      "app.kubernetes.io/name" = "pushgateway"
+    }
+    session_affinity = "ClientIP"
+    port {
+      name        = "http"
+      port        = 9091
+      target_port = 9091
+    }
+  }
+}
+
+
 resource "helm_release" "monitoring" {
   depends_on = [kubectl_manifest.crds]
 
@@ -62,7 +141,7 @@ resource "helm_release" "monitoring" {
 
     collectors = {
       metrics-collector = {
-        presets = ["clustered", "statefulset"]
+        presets = ["clustered", "deployment"]
         controller = {
           priorityClassName = "system-cluster-critical"
           tolerations = [{
@@ -159,9 +238,6 @@ resource "helm_release" "monitoring" {
     prometheusOperatorObjects = {
       enabled   = true
       collector = "metrics-collector"
-    }
-    prometheusMetricsReceiver = {
-      enabled = true
     }
     annotationAutodiscovery = {
       enabled   = true

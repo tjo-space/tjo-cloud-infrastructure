@@ -46,8 +46,8 @@ resource "helm_release" "k8sup" {
           valueFrom = { secretKeyRef = { name = "k8up", key = "s3-endpoint" } }
         },
         {
-          name      = "BACKUP_PROMURL"
-          value     = "http://monitoring-metrics-collector.monitoring-system.svc.cluster.local:8080/"
+          name  = "BACKUP_PROMURL"
+          value = "http://pushgateway.monitoring-system.svc.cluster.local:9091/"
         }
       ]
     }
