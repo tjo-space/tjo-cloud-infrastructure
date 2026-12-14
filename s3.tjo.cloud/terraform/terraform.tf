@@ -79,8 +79,8 @@ provider "proxmox" {
     }
 
     node {
-      name    = "mustafar"
-      address = "mustafar.proxmox.cloud.internal"
+      name    = "kenari"
+      address = "kenari.proxmox.cloud.internal"
       port    = 22
     }
 

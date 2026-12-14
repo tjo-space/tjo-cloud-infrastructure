@@ -7,7 +7,7 @@ apply:
   #!/usr/bin/env sh
   cd {{source_directory()}}/terraform
   tofu init
-  tofu apply -exclude data.authentik_group.monitoring_publisher -exclude authentik_user.service_account -exclude authentik_token.service_account
+  tofu apply
 
 destroy:
   #!/usr/bin/env sh

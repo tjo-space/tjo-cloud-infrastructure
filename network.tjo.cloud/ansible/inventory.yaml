@@ -3,7 +3,7 @@
     "nevaroo":
       "ansible_become": true
       "ansible_host": "fd7a:115c:a1e0::c632:5a6e"
-      "ansible_port": 2222
+      "ansible_port": 22
       "ansible_user": "bine"
       "id": 10
       "lan":
@@ -18,7 +18,7 @@
     "batuu":
       "ansible_become": true
       "ansible_host": "fd7a:115c:a1e0::dd32:f21b"
-      "ansible_port": 2222
+      "ansible_port": 22
       "ansible_user": "bine"
       "id": 12
       "lan":
@@ -31,7 +31,7 @@
     "endor":
       "ansible_become": true
       "ansible_host": "fd7a:115c:a1e0::1b32:9e45"
-      "ansible_port": 2222
+      "ansible_port": 22
       "ansible_user": "bine"
       "id": 11
       "lan":
@@ -44,7 +44,7 @@
     "jakku":
       "ansible_become": true
       "ansible_host": "fd7a:115c:a1e0::2632:405d"
-      "ansible_port": 2222
+      "ansible_port": 22
       "ansible_user": "bine"
       "id": 13
       "lan":
@@ -54,3 +54,16 @@
           "prefix": "2a01:4f8:120:7713::/64"
       "wireguard":
         "address": "fd74:6a6f:3030:70::13/128"
+    "kenari":
+      "ansible_become": true
+      "ansible_host": "fd7a:115c:a1e0::522b:4267"
+      "ansible_port": 22
+      "ansible_user": "bine"
+      "id": 14
+      "lan":
+        "internal":
+          "prefix": "fd74:6a6f:3030:14::/64"
+        "public":
+          "prefix": "2a01:4f8:120:7714::/64"
+      "wireguard":
+        "address": "fd74:6a6f:3030:70::14/128"

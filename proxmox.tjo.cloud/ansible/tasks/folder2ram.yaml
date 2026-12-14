@@ -26,6 +26,14 @@
     - "/etc/systemd/system/folder2ram-sync.service"
     - "/etc/systemd/system/folder2ram-sync.timer"
 
+- name: Create folder2ram config folder
+  ansible.builtin.file:
+    path: /etc/folder2ram
+    state: directory
+    mode: "0755"
+    owner: "root"
+    group: "root"
+
 - name: Setup folder2ram config
   ansible.builtin.template:
     src: "root/etc/folder2ram/folder2ram.conf"

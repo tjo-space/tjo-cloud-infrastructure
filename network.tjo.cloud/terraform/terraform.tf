@@ -55,8 +55,8 @@ provider "proxmox" {
     }
 
     node {
-      name    = "mustafar"
-      address = "mustafar-proxmox-cloud-internal.corgi-hamlet.ts.net"
+      name    = "kenari"
+      address = "kenari-proxmox-cloud-internal.corgi-hamlet.ts.net"
       port    = 22
     }
 

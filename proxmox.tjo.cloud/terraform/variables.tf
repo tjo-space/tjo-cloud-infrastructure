@@ -8,16 +8,6 @@ variable "tailscale_token" {
   type      = string
 }
 
-variable "zerotier_token" {
-  sensitive = true
-  type      = string
-}
-
-variable "zerotier_network" {
-  type    = string
-  default = "b6079f73c6379990"
-}
-
 variable "authentik_token" {
   type      = string
   sensitive = true

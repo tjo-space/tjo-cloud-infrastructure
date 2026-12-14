@@ -1,11 +1,3 @@
-- name: Install software-properties-common
-  ansible.builtin.apt:
-    name: software-properties-common
-
-- name: Add non-free-firmware repository component
-  ansible.builtin.shell: |
-    apt-add-repository --component non-free-firmware --yes
-
 - name: Install intel-microcode
   ansible.builtin.apt:
     name: intel-microcode

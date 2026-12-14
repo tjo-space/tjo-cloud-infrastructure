@@ -51,9 +51,6 @@ resource "kubernetes_deployment_v1" "pushgateway" {
     labels = {
       "app.kubernetes.io/name" = "pushgateway"
     }
-    annotations = {
-      "k8s.grafana.com/scrape" = "true"
-    }
   }
   spec {
     replicas = 1
@@ -66,6 +63,9 @@ resource "kubernetes_deployment_v1" "pushgateway" {
       metadata {
         labels = {
           "app.kubernetes.io/name" = "pushgateway"
+        }
+        annotations = {
+          "k8s.grafana.com/scrape" = "true"
         }
       }
       spec {

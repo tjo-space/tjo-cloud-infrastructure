@@ -15,6 +15,11 @@
         "ipv6":
           "address": "fd74:6a6f:3030:13::10/64"
           "subnet": ""
+    "kenari":
+      "vmbr2":
+        "ipv6":
+          "address": "fd74:6a6f:3030:14::10/64"
+          "subnet": ""
     "nevaroo":
       "vmbr2":
         "ipv6":

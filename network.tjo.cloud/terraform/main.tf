@@ -107,7 +107,7 @@ resource "local_file" "ansible_inventory" {
       hosts = {
         for k, v in local.nodes_deployed : k => {
           ansible_host   = v.tailscale_ipv6
-          ansible_port   = 2222
+          ansible_port   = 22
           ansible_user   = "bine"
           ansible_become = true
           id             = v.id

@@ -79,8 +79,6 @@
     - eth1
     - tailscale0
 
-
-
 - name: FIREWALL - DNS internal zone
   ansible.posix.firewalld:
     port: '{{ item }}'

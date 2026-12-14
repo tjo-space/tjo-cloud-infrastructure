@@ -4,10 +4,6 @@ terraform {
       source  = "goauthentik/authentik"
       version = "2026.5.0"
     }
-    zerotier = {
-      source  = "zerotier/zerotier"
-      version = "1.6.0"
-    }
     proxmox = {
       source  = "bpg/proxmox"
       version = "0.110.0"
@@ -43,10 +39,6 @@ provider "authentik" {
   insecure = true
 }
 
-provider "zerotier" {
-  zerotier_central_token = var.zerotier_token
-}
-
 provider "tailscale" {
   api_key = var.tailscale_token
 }
@@ -79,8 +71,8 @@ provider "proxmox" {
     }
 
     node {
-      name    = "mustafar"
-      address = "mustafar-proxmox-cloud-internal.corgi-hamlet.ts.net"
+      name    = "kenari"
+      address = "kenari-proxmox-cloud-internal.corgi-hamlet.ts.net"
       port    = 22
     }
 

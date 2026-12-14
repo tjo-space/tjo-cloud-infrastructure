@@ -92,4 +92,25 @@ nodes = {
       }
     }
   }
+  kenari = {
+    host         = "kenari"
+    boot_storage = "local-hdd"
+    kind         = "router"
+    id           = 14
+    wan = {
+      bridge = "vmbr0"
+    }
+    wireguard = {
+      address = "fd74:6a6f:3030:70::14/128"
+    }
+    lan = {
+      bridge = "vmbr2"
+      public = {
+        prefix = "2a01:4f8:120:7714::/64"
+      }
+      internal = {
+        prefix = "fd74:6a6f:3030:14::/64"
+      }
+    }
+  }
 }

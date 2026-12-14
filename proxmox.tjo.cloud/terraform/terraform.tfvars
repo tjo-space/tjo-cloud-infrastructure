@@ -75,6 +75,30 @@ nodes = {
       }
     }
   }
+  kenari = {
+    cloud_provider = "onprem"
+    cloud_region   = "jakob"
+    tailscale = {
+      ipv4 = "100.111.66.50"
+      ipv6 = "fd7a:115c:a1e0::7f2b:4233"
+    }
+    vmbr0 = {
+      interfaces = ["nic0"]
+      ipv4 = {
+        gateway = "192.168.0.1"
+        address = "192.168.0.60/24"
+      }
+    }
+    vmbr2 = {
+      ipv6 = { address = "fd74:6a6f:3030:14::10/64" }
+    }
+    features = {
+      disable_network_offloading = {
+        enabled    = true
+        interfaces = ["nic0"]
+      }
+    }
+  }
   nevaroo = {
     cloud_provider = "hetzner"
     cloud_region   = "germany"

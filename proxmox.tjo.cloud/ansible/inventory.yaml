@@ -47,6 +47,22 @@
           "host": "fe80::bf1e:8ac5:67c1:db1%vmbr0"
       "tailscale_ipv4": "100.67.200.27"
       "tailscale_ipv6": "fd7a:115c:a1e0::301:c81b"
+    "kenari":
+      "ansible_host": "fd7a:115c:a1e0::7f2b:4233"
+      "ansible_port": 22
+      "ansible_user": "root"
+      "cloud_provider": "onprem"
+      "cloud_region": "jakob"
+      "features":
+        "disable_network_offloading":
+          "enabled": true
+          "interfaces":
+          - "nic0"
+        "nut":
+          "enabled": false
+          "host": ""
+      "tailscale_ipv4": "100.111.66.50"
+      "tailscale_ipv6": "fd7a:115c:a1e0::7f2b:4233"
     "nevaroo":
       "ansible_host": "fd7a:115c:a1e0::b301:3077"
       "ansible_port": 22
