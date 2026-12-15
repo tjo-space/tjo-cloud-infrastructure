@@ -11,8 +11,9 @@ RouteTable=off
 [WireGuardPeer]
 PublicKey={{ item.wireguard_public_key }}
 PresharedKey={{ wireguard_pre_shared_key }}
-{% if "wireguard_endpoint" in item %}
-Endpoint={{ item.wireguard_endpoint }}:{{ 51820 + cfg.id }}
+{% set wireguard_endpoint = item.wireguard_endpoint[cfg.wireguard_connection_to_peers_ip_protocol] %}
+{% if wireguard_endpoint != "" %}
+Endpoint={{ wireguard_endpoint }}:{{ 51820 + cfg.id }}
 {% endif %}
 PersistentKeepalive=25
 AllowedIPs=fe80:fd76:6a6f:3030:70::{{item.id}}/128, {{ item.wireguard_address }}, ::/0

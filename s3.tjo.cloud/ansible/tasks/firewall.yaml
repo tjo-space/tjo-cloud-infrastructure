@@ -5,7 +5,7 @@
     permanent: true
     immediate: true
     state: enabled
-  loop: "{{ tjo_cloud_networks }}"
+  loop: "{{ authorized_networks }}"
   tags: firewall
 
 - name: FIREWALL - Allow S3 API, S3 WEB, RPC and ADMIN ports

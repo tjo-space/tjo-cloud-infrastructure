@@ -4,6 +4,7 @@
   vars:
     alloy_username: "{{ tjo_cloud_metadata.service_account.username }}"
     alloy_password: "{{ tjo_cloud_metadata.service_account.password }}"
+    alloy_endpoint: "otel.monitor.tjo.cloud:443"
     otel_resource_attributes:
       service.name: "{{ tjo_cloud_metadata.service_name }}"
       service.version: "{{ tjo_cloud_version }}"

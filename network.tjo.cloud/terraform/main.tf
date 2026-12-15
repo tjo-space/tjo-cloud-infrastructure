@@ -112,7 +112,8 @@ resource "local_file" "ansible_inventory" {
           ansible_become = true
           id             = v.id
           wireguard = {
-            address = v.wireguard.address
+            address                         = v.wireguard.address
+            connection_to_peers_ip_protocol = v.wireguard.connection_to_peers_ip_protocol
           }
           lan = {
             public = {
@@ -129,12 +130,13 @@ resource "local_file" "ansible_inventory" {
       hosts = {
         for k, v in local.nodes_deployed : k => {
           ansible_host   = v.tailscale_ipv6
-          ansible_port   = 2222
+          ansible_port   = 22
           ansible_user   = "bine"
           ansible_become = true
           id             = v.id
           wireguard = {
-            address = v.wireguard.address
+            address                         = v.wireguard.address
+            connection_to_peers_ip_protocol = v.wireguard.connection_to_peers_ip_protocol
           }
           lan = {
             public = {

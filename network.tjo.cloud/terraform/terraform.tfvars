@@ -101,7 +101,8 @@ nodes = {
       bridge = "vmbr0"
     }
     wireguard = {
-      address = "fd74:6a6f:3030:70::14/128"
+      address                         = "fd74:6a6f:3030:70::14/128"
+      connection_to_peers_ip_protocol = "ipv4"
     }
     lan = {
       bridge = "vmbr2"

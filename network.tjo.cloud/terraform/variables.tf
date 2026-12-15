@@ -13,7 +13,8 @@ variable "nodes" {
     id = number
 
     wireguard = object({
-      address = string
+      address                         = string
+      connection_to_peers_ip_protocol = optional(string, "ipv6")
     })
 
     wan = object({

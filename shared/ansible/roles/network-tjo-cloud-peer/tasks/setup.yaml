@@ -3,6 +3,7 @@
     name:
       - wireguard
       - bird3
+      - prometheus-bird-exporter
     state: present
 
 - name: Generate wireguard keys
@@ -27,6 +28,7 @@
 
 - name: Save wireguard public key and pre shared key
   ansible.builtin.set_fact:
-    wireguard_endpoint_ipv6: "{{ ansible_facts.default_ipv6.address | default('') }}"
-    wireguard_endpoint_ipv4: "{{ ansible_facts.default_ipv4.address | default('') }}"
+    wireguard_endpoint:
+      ipv6: "{{ ansible_facts.default_ipv6.address | default('') }}"
+      ipv4: "{{ ansible_facts.default_ipv4.address | default('') }}"
     wireguard_public_key: "{{ wireguard_public_key_file.content | ansible.builtin.b64decode | ansible.builtin.trim }}"

@@ -125,6 +125,10 @@ resource "proxmox_virtual_environment_vm" "nodes" {
     interface         = "scsi0"
     datastore_id      = each.value.storage
     meta_data_file_id = proxmox_virtual_environment_file.metadata[each.key].id
+
+    dns {
+      servers = ["fd74:6a6f:3030:53::53"]
+    }
   }
 
   lifecycle {

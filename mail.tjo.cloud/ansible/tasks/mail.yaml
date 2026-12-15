@@ -15,27 +15,38 @@
       id: "{{ wireguard.id }}"
       wireguard_address: "{{ wireguard.address }}"
       wireguard_pre_shared_key: "{{ wireguard_pre_shared_key }}"
+      wireguard_connection_to_peers_ip_protocol: "ipv6"
       peers:
         - name: "nevaroo"
           id: 10
-          wireguard_endpoint: "2a01:4f8:120:7700::3"
+          wireguard_endpoint:
+            ipv6: "2a01:4f8:120:7700::3"
           wireguard_address: "fd74:6a6f:3030:70::10/128"
           wireguard_public_key: "o/ia1z+qixUF5j/H/WFicI+djGzLUeUnz7LdDfaygVw="
         - name: "endor"
           id: 11
-          wireguard_endpoint: "2001:9b1:d5df:8a00:a8bb:ff:fe00:dbea"
+          wireguard_endpoint:
+            ipv6: "2001:9b1:d5df:8a00:a8bb:ff:fe00:dbea"
           wireguard_address: "fd74:6a6f:3030:70::11/128"
           wireguard_public_key: "UE2MeFP9mzfywxwiqOENJ7cO7wGX9iytTw3jpb41cns="
         - name: "batuu"
           id: 12
-          wireguard_endpoint: "2001:9b1:d5df:8a00:a8bb:ff:fe00:f737"
+          wireguard_endpoint:
+            ipv6: "2001:9b1:d5df:8a00:a8bb:ff:fe00:f737"
           wireguard_address: "fd74:6a6f:3030:70::12/128"
           wireguard_public_key: "+wXJ1spUAGtN+hePGFewNYW7mB+OxkVHesJigeQ6cEY="
         - name: "jakku"
           id: 13
-          wireguard_endpoint: "2001:9b1:d5df:8a00:a8bb:ff:fe00:8aaf"
+          wireguard_endpoint:
+            ipv6: "2001:9b1:d5df:8a00:a8bb:ff:fe00:8aaf"
           wireguard_address: "fd74:6a6f:3030:70::13/128"
           wireguard_public_key: "h/7sAo+5xyhs01/6PyOcbEIHQ0B6mSsdP++Oa1z8jig="
+        - name: "kenari"
+          id: 14
+          wireguard_endpoint:
+            ipv6: ""
+          wireguard_address: "fd74:6a6f:3030:70::13/128"
+          wireguard_public_key: "duHFd2bhiY9eYLpP3SUfhCcZ7pUhx6/roBP5f9RHIRA="
   tags:
     - config-reload
     - network

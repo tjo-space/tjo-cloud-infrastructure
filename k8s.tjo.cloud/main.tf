@@ -97,15 +97,15 @@ module "cluster" {
       cores     = 6
       memory    = 24576
     }
-    #kenari-w1 = {
-    #  id        = 6064
-    #  type      = "worker"
-    #  host      = "kenari"
-    #  storage   = "local-hdd"
-    #  boot_size = 64
-    #  cores     = 6
-    #  memory    = 6144
-    #}
+    kenari-w1 = {
+      id        = 6064
+      type      = "worker"
+      host      = "kenari"
+      storage   = "local-hdd"
+      boot_size = 64
+      cores     = 4
+      memory    = 6144
+    }
   }
 }
 
