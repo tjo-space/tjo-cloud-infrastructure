@@ -116,12 +116,6 @@
 
       firewall-cmd --set-log-denied=all
 
-- name: Advertise subnets using tailscale
-  ansible.builtin.shell:
-    cmd: |
-      tailscale set --advertise-routes={{ tjo_cloud_networks | join(',') }}
-      tailscale set --snat-subnet-routes=true
-
 - name: firewall - add tailscale to external
   ansible.posix.firewalld:
     interface: "{{ item }}"
@@ -131,30 +125,6 @@
     state: enabled
   loop:
     - tailscale0
-
-- name: FIREWALL - DNS external zone
-  ansible.posix.firewalld:
-    port: '{{ item }}'
-    zone: external
-    permanent: true
-    immediate: true
-    state: enabled
-  loop:
-    - "53/udp"
-    - "53/tcp"
-    - "853/tcp"
-
-- name: Allow External<->Internal forwarding
-  ansible.builtin.shell:
-    cmd: |
-      firewall-cmd --permanent --new-policy ExternalToInternal
-      firewall-cmd --permanent --policy ExternalToInternal --add-ingress-zone external
-      firewall-cmd --permanent --policy ExternalToInternal --add-egress-zone internal
-      firewall-cmd --permanent --policy ExternalToInternal --set-target ACCEPT
-      firewall-cmd --permanent --new-policy InternalToExternal
-      firewall-cmd --permanent --policy InternalToExternal --add-ingress-zone internal
-      firewall-cmd --permanent --policy InternalToExternal --add-egress-zone external
-      firewall-cmd --permanent --policy InternalToExternal --set-target ACCEPT
 
 - name: Install unbound
   ansible.builtin.apt:
