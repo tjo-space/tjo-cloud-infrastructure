@@ -41,7 +41,7 @@ host have _next hop_ as the local router. Which can then do DNS, NTP, BGP and fu
 
 __Internal__ is ULA prefix used for all the vms on the Node.
 
-__Public__ is the GLA prefix used for all the vms on the Node.
+__Public__ is the GUA prefix used for all the vms on the Node.
 
 __Extension__ is the ULA used for other machines on the same L2 network as Node. We use this to give other machines on the L2 (someone's home) access to the Internal network. The Public is still routed via the regular public internet.
 
