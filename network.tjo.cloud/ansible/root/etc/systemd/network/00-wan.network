@@ -1,0 +1,29 @@
+[Match]
+Name=eth0
+
+{% if wan.extension.enabled %}
+[Network]
+Address={{ wan.extension.prefix | ansible.utils.ipaddr('1') }}
+
+[IPv6SendRA]
+DNS=fd74:6a6f:3030:53::53
+
+[IPv6Prefix]
+Prefix={{ wan.extension.prefix }}
+
+[IPv6RoutePrefix]
+# tjo.cloud
+Route=fd74:6a6f:3030::/48
+LifetimeSec=60
+Preference=low
+
+##
+# ROUTING POLICY RULES
+##
+[RoutingPolicyRule]
+IncomingInterface=eth1
+To=fd74:6a6f:3030::/48
+Table=1000
+Priority=100
+Family=ipv6
+{% endif %}

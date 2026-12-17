@@ -123,6 +123,12 @@ resource "local_file" "ansible_inventory" {
               prefix = v.lan.internal.prefix
             }
           }
+          wan = {
+            extension = {
+              enabled = v.wan.extension.enabled
+              prefix  = v.wan.extension.prefix
+            }
+          }
         } if v.kind == "router"
       }
     }
@@ -144,6 +150,12 @@ resource "local_file" "ansible_inventory" {
             }
             internal = {
               prefix = v.lan.internal.prefix
+            }
+          }
+          wan = {
+            extension = {
+              enabled = v.wan.extension.enabled
+              prefix  = v.wan.extension.prefix
             }
           }
         } if v.kind == "gateway"

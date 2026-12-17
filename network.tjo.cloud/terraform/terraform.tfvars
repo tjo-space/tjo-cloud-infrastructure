@@ -36,6 +36,10 @@ nodes = {
     id           = 11
     wan = {
       bridge = "vmbr0"
+      extension = {
+        enabled = true
+        prefix = "d74:6a6f:3030:e1::/64"
+      }
     }
     wireguard = {
       address = "fd74:6a6f:3030:70::11/128"
@@ -57,6 +61,10 @@ nodes = {
     id           = 12
     wan = {
       bridge = "vmbr0"
+      extension = {
+        enabled = true
+        prefix = "d74:6a6f:3030:e1::/64"
+      }
     }
     wireguard = {
       address = "fd74:6a6f:3030:70::12/128"
@@ -78,6 +86,10 @@ nodes = {
     id           = 13
     wan = {
       bridge = "vmbr0"
+      extension = {
+        enabled = true
+        prefix = "d74:6a6f:3030:e1::/64"
+      }
     }
     wireguard = {
       address = "fd74:6a6f:3030:70::13/128"
@@ -99,6 +111,10 @@ nodes = {
     id           = 14
     wan = {
       bridge = "vmbr0"
+      extension = {
+        enabled = true
+        prefix = "d74:6a6f:3030:e2::/64"
+      }
     }
     wireguard = {
       address                         = "fd74:6a6f:3030:70::14/128"

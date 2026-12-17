@@ -34,6 +34,13 @@ variable "nodes" {
         }),
         {}
       )
+      extension = optional(
+        object({
+          enabled = optional(bool, false)
+          prefix  = optional(string)
+        }),
+        {}
+      )
     })
 
     lan = object({
