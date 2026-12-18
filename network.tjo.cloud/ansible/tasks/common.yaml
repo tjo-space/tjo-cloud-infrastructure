@@ -74,11 +74,13 @@
     owner: "root"
     group: "systemd-network"
     mode: "640"
+  tags: wan-extension
 
 - name: Reaload network
   ansible.builtin.systemd:
     name: systemd-networkd
     state: reloaded
+  tags: wan-extension
 
 ##
 # FIREWALL PUBLIC

@@ -23,10 +23,11 @@ destroy-only node:
 dns-flush-cache domain:
   #!/usr/bin/env sh
   set -euo pipefail
-  for node in $(cat vars.secrets.yaml | yq -r '.nodes | keys | .[]')
+  for node in $(cat ansible/inventory.yaml| yq -r '.[] | select(.hosts) | .hosts | keys | .[]')
   do
-    ssh bine@${node}-network-cloud-internal -p 2222 'unbound-control flush_negative' | ts ${node}
-    ssh bine@${node}-network-cloud-internal -p 2222 'unbound-control flush_zone {{domain}}' | ts ${node}
+    echo "${node}..."
+    ssh bine@${node}-network-cloud-internal -p 2222 'sudo unbound-control flush_negative' | ts ${node}
+    ssh bine@${node}-network-cloud-internal -p 2222 'sudo unbound-control flush_zone {{domain}}' | ts ${node}
   done
 
 configure node tag="":

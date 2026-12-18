@@ -37,7 +37,7 @@ nodes = {
     wan = {
       bridge = "vmbr0"
       extension = {
-        enabled = true
+        enabled = false
         prefix  = "fd74:6a6f:3030:e1::/64"
       }
     }
@@ -62,7 +62,7 @@ nodes = {
     wan = {
       bridge = "vmbr0"
       extension = {
-        enabled = true
+        enabled = false
         prefix  = "fd74:6a6f:3030:e1::/64"
       }
     }
@@ -87,7 +87,7 @@ nodes = {
     wan = {
       bridge = "vmbr0"
       extension = {
-        enabled = true
+        enabled = false
         prefix  = "fd74:6a6f:3030:e1::/64"
       }
     }
@@ -112,7 +112,7 @@ nodes = {
     wan = {
       bridge = "vmbr0"
       extension = {
-        enabled = true
+        enabled = false
         prefix  = "fd74:6a6f:3030:e2::/64"
       }
     }
