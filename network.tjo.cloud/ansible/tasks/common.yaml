@@ -169,6 +169,7 @@
     state: present
     permanent: true
   when: wan.extension.enabled
+  tags: wan-extension
 
 - name: Enable forwarding in extension
   ansible.posix.firewalld:
@@ -177,11 +178,11 @@
     state: enabled
     permanent: true
   when: wan.extension.enabled
+  tags: wan-extension
 
 - name: firewall - Allow Extension<->Internal forwarding
   ansible.builtin.shell:
     cmd: |
-      firewall-cmd --zone external --remove-source="d74:6a6f:3030:e1::/64" --remove-source="fd74:6a6f:3030:e1::/64"
       firewall-cmd --permanent --new-policy Extension2Internal
       firewall-cmd --permanent --policy Extension2Internal --add-ingress-zone extension
       firewall-cmd --permanent --policy Extension2Internal --add-egress-zone internal
@@ -191,15 +192,17 @@
       firewall-cmd --permanent --policy Internal2Extension --add-egress-zone extension
       firewall-cmd --permanent --policy Internal2Extension --set-target ACCEPT
   when: wan.extension.enabled
+  tags: wan-extension
 
-- name: firewall - add eth0 to extension
+- name: firewall - add extension prefix to extension if enabled
   ansible.posix.firewalld:
-    interface: eth0
+    source: "{{ wan.extension.prefix }}"
     zone: extension
     permanent: true
     immediate: true
     state: enabled
   when: wan.extension.enabled
+  tags: wan-extension
 
 - name: FIREWALL - DNS extension zone
   ansible.posix.firewalld:
@@ -213,15 +216,7 @@
     - "53/tcp"
     - "853/tcp"
   when: wan.extension.enabled
-
-- name: firewall - add extension prefix to extension if enabled
-  ansible.posix.firewalld:
-    source: "{{ wan.extension.prefix }}"
-    zone: extension
-    permanent: true
-    immediate: true
-    state: enabled
-  when: wan.extension.enabled
+  tags: wan-extension
 
 ##
 # UNBOUND
