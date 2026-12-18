@@ -45,8 +45,8 @@
           id: 14
           wireguard_endpoint:
             ipv6: ""
-          wireguard_address: "fd74:6a6f:3030:70::13/128"
-          wireguard_public_key: "Qxk6WUNoP5VC9MVrGrWHYSTSLR8FPfCxA3yrZUfnMD4="
+          wireguard_address: "fd74:6a6f:3030:70::14/128"
+          wireguard_public_key: "xgBr4OaEEf9RVT5C0keOm3m+ZgJlCYX3JgyfGkuQfQY="
   tags:
     - config-reload
     - network

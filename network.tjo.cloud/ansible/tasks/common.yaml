@@ -80,6 +80,20 @@
     name: systemd-networkd
     state: reloaded
 
+##
+# FIREWALL PUBLIC
+##
+- name: FIREWALL - Enable logging on public zone
+  ansible.builtin.shell:
+    cmd: |
+      firewall-cmd --set-log-denied=off
+      firewall-cmd --permanent --zone=public \
+        --add-rich-rule='rule family="ipv6" log prefix="PUBLIC_V6_DENY" level="info" limit value="10/m" drop'
+      firewall-cmd --reload
+
+##
+# FIREWALL INTERNAL
+##
 - name: firewall - add interfaces to internal
   ansible.posix.firewalld:
     interface: "{{ item }}"
@@ -102,7 +116,7 @@
     - "53/tcp"
     - "853/tcp"
 
-- name: FIREWALL - Disable conntrack on eth1 <-> eth1
+- name: FIREWALL - Disable conntrack to/from k8s network
   ansible.builtin.shell:
     cmd: |
       # This is a terible hack for asymmetric routing when k8s (node) is accessing other (vm)'s on the same
@@ -123,33 +137,9 @@
       firewall-cmd --permanent --direct --add-rule ipv6 raw PREROUTING 0 -d fd9b:7c3d:7f6a::/48 -j CT --notrack
       firewall-cmd --reload
 
-- name: FIREWALL - Enable logging on public zone
-  ansible.builtin.shell:
-    cmd: |
-      firewall-cmd --set-log-denied=off
-      firewall-cmd --permanent --zone=public \
-        --add-rich-rule='rule family="ipv6" log prefix="PUBLIC_V6_DENY" level="info" limit value="10/m" drop'
-      firewall-cmd --reload
-
-- name: firewall - add tailscale to external
-  ansible.posix.firewalld:
-    interface: "{{ item }}"
-    zone: external
-    permanent: true
-    immediate: true
-    state: enabled
-  loop:
-    - tailscale0
-
-- name: firewall - add extension prefix to external if enabled
-  ansible.posix.firewalld:
-    source: "{{ wan.extension.prefix }}"
-    zone: external
-    permanent: true
-    immediate: true
-    state: enabled
-  when: wan.extension.enabled
-
+##
+# FIREWALL EXTERNAL
+##
 - name: firewall - Allow External<->Internal forwarding
   ansible.builtin.shell:
     cmd: |
@@ -162,6 +152,80 @@
       firewall-cmd --permanent --policy InternalToExternal --add-egress-zone external
       firewall-cmd --permanent --policy InternalToExternal --set-target ACCEPT
 
+- name: firewall - add tailscale to external
+  ansible.posix.firewalld:
+    interface: tailscale0
+    zone: external
+    permanent: true
+    immediate: true
+    state: enabled
+
+##
+# FIREWALL EXTENSION
+##
+- name: Create zone extension
+  ansible.posix.firewalld:
+    zone: extension
+    state: present
+    permanent: true
+  when: wan.extension.enabled
+
+- name: Enable forwarding in extension
+  ansible.posix.firewalld:
+    zone: extension
+    forward: true
+    state: enabled
+    permanent: true
+  when: wan.extension.enabled
+
+- name: firewall - Allow Extension<->Internal forwarding
+  ansible.builtin.shell:
+    cmd: |
+      firewall-cmd --zone external --remove-source="d74:6a6f:3030:e1::/64" --remove-source="fd74:6a6f:3030:e1::/64"
+      firewall-cmd --permanent --new-policy Extension2Internal
+      firewall-cmd --permanent --policy Extension2Internal --add-ingress-zone extension
+      firewall-cmd --permanent --policy Extension2Internal --add-egress-zone internal
+      firewall-cmd --permanent --policy Extension2Internal --set-target ACCEPT
+      firewall-cmd --permanent --new-policy Internal2Extension
+      firewall-cmd --permanent --policy Internal2Extension --add-ingress-zone internal
+      firewall-cmd --permanent --policy Internal2Extension --add-egress-zone extension
+      firewall-cmd --permanent --policy Internal2Extension --set-target ACCEPT
+  when: wan.extension.enabled
+
+- name: firewall - add eth0 to extension
+  ansible.posix.firewalld:
+    interface: eth0
+    zone: extension
+    permanent: true
+    immediate: true
+    state: enabled
+  when: wan.extension.enabled
+
+- name: FIREWALL - DNS extension zone
+  ansible.posix.firewalld:
+    port: '{{ item }}'
+    zone: extension
+    permanent: true
+    immediate: true
+    state: enabled
+  loop:
+    - "53/udp"
+    - "53/tcp"
+    - "853/tcp"
+  when: wan.extension.enabled
+
+- name: firewall - add extension prefix to extension if enabled
+  ansible.posix.firewalld:
+    source: "{{ wan.extension.prefix }}"
+    zone: extension
+    permanent: true
+    immediate: true
+    state: enabled
+  when: wan.extension.enabled
+
+##
+# UNBOUND
+##
 - name: Install unbound
   ansible.builtin.apt:
     name: unbound

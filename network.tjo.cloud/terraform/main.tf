@@ -124,6 +124,14 @@ resource "local_file" "ansible_inventory" {
             }
           }
           wan = {
+            ipv4 = {
+              address = v.wan.ipv4.address
+              gateway = v.wan.ipv4.gateway
+            }
+            ipv6 = {
+              address = v.wan.ipv6.address
+              gateway = v.wan.ipv6.gateway
+            }
             extension = {
               enabled = v.wan.extension.enabled
               prefix  = v.wan.extension.prefix
@@ -153,6 +161,14 @@ resource "local_file" "ansible_inventory" {
             }
           }
           wan = {
+            ipv4 = {
+              address = v.wan.ipv4.address
+              gateway = v.wan.ipv4.gateway
+            }
+            ipv6 = {
+              address = v.wan.ipv6.address
+              gateway = v.wan.ipv6.gateway
+            }
             extension = {
               enabled = v.wan.extension.enabled
               prefix  = v.wan.extension.prefix

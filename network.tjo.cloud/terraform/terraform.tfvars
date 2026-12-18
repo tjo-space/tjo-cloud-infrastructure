@@ -38,7 +38,7 @@ nodes = {
       bridge = "vmbr0"
       extension = {
         enabled = true
-        prefix  = "d74:6a6f:3030:e1::/64"
+        prefix  = "fd74:6a6f:3030:e1::/64"
       }
     }
     wireguard = {
@@ -63,7 +63,7 @@ nodes = {
       bridge = "vmbr0"
       extension = {
         enabled = true
-        prefix  = "d74:6a6f:3030:e1::/64"
+        prefix  = "fd74:6a6f:3030:e1::/64"
       }
     }
     wireguard = {
@@ -88,7 +88,7 @@ nodes = {
       bridge = "vmbr0"
       extension = {
         enabled = true
-        prefix  = "d74:6a6f:3030:e1::/64"
+        prefix  = "fd74:6a6f:3030:e1::/64"
       }
     }
     wireguard = {
@@ -113,7 +113,7 @@ nodes = {
       bridge = "vmbr0"
       extension = {
         enabled = true
-        prefix  = "d74:6a6f:3030:e2::/64"
+        prefix  = "fd74:6a6f:3030:e2::/64"
       }
     }
     wireguard = {

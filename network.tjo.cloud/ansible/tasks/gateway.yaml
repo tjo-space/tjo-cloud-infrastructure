@@ -52,15 +52,3 @@
     cmd: |
       tailscale set --advertise-routes={{ tjo_cloud_networks | join(',') }}
       tailscale set --snat-subnet-routes=true
-
-- name: Allow External<->Internal forwarding
-  ansible.builtin.shell:
-    cmd: |
-      firewall-cmd --permanent --new-policy ExternalToInternal
-      firewall-cmd --permanent --policy ExternalToInternal --add-ingress-zone external
-      firewall-cmd --permanent --policy ExternalToInternal --add-egress-zone internal
-      firewall-cmd --permanent --policy ExternalToInternal --set-target ACCEPT
-      firewall-cmd --permanent --new-policy InternalToExternal
-      firewall-cmd --permanent --policy InternalToExternal --add-ingress-zone internal
-      firewall-cmd --permanent --policy InternalToExternal --add-egress-zone external
-      firewall-cmd --permanent --policy InternalToExternal --set-target ACCEPT

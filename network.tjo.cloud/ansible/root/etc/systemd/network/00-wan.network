@@ -1,29 +1,47 @@
 [Match]
-Name=eth00
+Name=eth0
+
+[Network]
+{% if wan.ipv4.address == "dhcp" or wan.ipv6.address == "auto" %}
+DHCP=yes
+IPv6AcceptRA=yes
+{% else %}
+IPv6AcceptRA=no
+Gateway={{ wan.ipv4.gateway }}
+Address={{ wan.ipv4.address }}
+Gateway={{ wan.ipv6.gateway }}
+Address={{ wan.ipv6.address }}
+{% endif %}
 
 {% if wan.extension.enabled %}
-[Address]
-Address={{ wan.extension.prefix | ansible.utils.ipaddr('1') }}
+##
+# WAN Extension
+#  Advertise internal extension SLAAC and router
+#  to give WAN network access to internal network
+##
+IPv6SendRA=yes
 
 [IPv6SendRA]
 DNS=fd74:6a6f:3030:53::53
+EmitDNS=true
 
 [IPv6Prefix]
 Prefix={{ wan.extension.prefix }}
+Assign=true
 
 [IPv6RoutePrefix]
-# tjo.cloud
 Route=fd74:6a6f:3030::/48
 LifetimeSec=60
 Preference=low
 
-##
-# ROUTING POLICY RULES
-##
 [RoutingPolicyRule]
 IncomingInterface=eth1
 To=fd74:6a6f:3030::/48
 Table=1000
 Priority=100
 Family=ipv6
+
+[Route]
+Destination={{ wan.extension.prefix }}
+Table=1000
 {% endif %}

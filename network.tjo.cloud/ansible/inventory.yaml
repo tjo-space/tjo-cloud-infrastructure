@@ -15,6 +15,12 @@
         "extension":
           "enabled": false
           "prefix": null
+        "ipv4":
+          "address": "178.63.49.220/26"
+          "gateway": "178.63.49.193"
+        "ipv6":
+          "address": "2a01:4f8:120:7700::3/128"
+          "gateway": "fe80::1"
       "wireguard":
         "address": "fd74:6a6f:3030:70::10/128"
         "connection_to_peers_ip_protocol": "ipv6"
@@ -34,7 +40,13 @@
       "wan":
         "extension":
           "enabled": true
-          "prefix": "d74:6a6f:3030:e1::/64"
+          "prefix": "fd74:6a6f:3030:e1::/64"
+        "ipv4":
+          "address": "dhcp"
+          "gateway": null
+        "ipv6":
+          "address": "auto"
+          "gateway": null
       "wireguard":
         "address": "fd74:6a6f:3030:70::12/128"
         "connection_to_peers_ip_protocol": "ipv6"
@@ -52,7 +64,13 @@
       "wan":
         "extension":
           "enabled": true
-          "prefix": "d74:6a6f:3030:e1::/64"
+          "prefix": "fd74:6a6f:3030:e1::/64"
+        "ipv4":
+          "address": "dhcp"
+          "gateway": null
+        "ipv6":
+          "address": "auto"
+          "gateway": null
       "wireguard":
         "address": "fd74:6a6f:3030:70::11/128"
         "connection_to_peers_ip_protocol": "ipv6"
@@ -70,13 +88,19 @@
       "wan":
         "extension":
           "enabled": true
-          "prefix": "d74:6a6f:3030:e1::/64"
+          "prefix": "fd74:6a6f:3030:e1::/64"
+        "ipv4":
+          "address": "dhcp"
+          "gateway": null
+        "ipv6":
+          "address": "auto"
+          "gateway": null
       "wireguard":
         "address": "fd74:6a6f:3030:70::13/128"
         "connection_to_peers_ip_protocol": "ipv6"
     "kenari":
       "ansible_become": true
-      "ansible_host": "fd7a:115c:a1e0::7f2b:9f24"
+      "ansible_host": "fd7a:115c:a1e0::ff2b:cd35"
       "ansible_port": 22
       "ansible_user": "bine"
       "id": 14
@@ -88,7 +112,13 @@
       "wan":
         "extension":
           "enabled": true
-          "prefix": "d74:6a6f:3030:e2::/64"
+          "prefix": "fd74:6a6f:3030:e2::/64"
+        "ipv4":
+          "address": "dhcp"
+          "gateway": null
+        "ipv6":
+          "address": "auto"
+          "gateway": null
       "wireguard":
         "address": "fd74:6a6f:3030:70::14/128"
         "connection_to_peers_ip_protocol": "ipv4"
