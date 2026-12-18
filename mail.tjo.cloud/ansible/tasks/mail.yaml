@@ -22,7 +22,7 @@
           wireguard_endpoint:
             ipv6: "2a01:4f8:120:7700::3"
           wireguard_address: "fd74:6a6f:3030:70::10/128"
-          wireguard_public_key: "o/ia1z+qixUF5j/H/WFicI+djGzLUeUnz7LdDfaygVw="
+          wireguard_public_key: "AbNurqJAB5ZUk6sImkiAtzzxUyJ6SF+C0tgBNFbsaUw="
         - name: "endor"
           id: 11
           wireguard_endpoint:
@@ -46,7 +46,7 @@
           wireguard_endpoint:
             ipv6: ""
           wireguard_address: "fd74:6a6f:3030:70::13/128"
-          wireguard_public_key: "duHFd2bhiY9eYLpP3SUfhCcZ7pUhx6/roBP5f9RHIRA="
+          wireguard_public_key: "Qxk6WUNoP5VC9MVrGrWHYSTSLR8FPfCxA3yrZUfnMD4="
   tags:
     - config-reload
     - network

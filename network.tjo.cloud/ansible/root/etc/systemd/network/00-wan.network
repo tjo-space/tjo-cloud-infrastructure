@@ -1,8 +1,8 @@
 [Match]
-Name=eth0
+Name=eth00
 
 {% if wan.extension.enabled %}
-[Network]
+[Address]
 Address={{ wan.extension.prefix | ansible.utils.ipaddr('1') }}
 
 [IPv6SendRA]

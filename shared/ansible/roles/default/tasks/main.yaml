@@ -21,9 +21,9 @@
     src: /etc/tjo.cloud/meta.json
   register: tjo_cloud_metadata_raw
 
-- name: Save metadata as fact
+- name: Save metadata as fact with override included
   set_fact:
-    tjo_cloud_metadata: "{{ tjo_cloud_metadata_raw.content | b64decode | from_json }}"
+    tjo_cloud_metadata: "{{ tjo_cloud_metadata_raw.content | b64decode | from_json | combine(metadata_override, recursive=true) }}"
 
 - name: Write version.txt
   ansible.builtin.copy:

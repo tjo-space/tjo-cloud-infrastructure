@@ -2,7 +2,7 @@
   "hosts":
     "nevaroo":
       "ansible_become": true
-      "ansible_host": "fd7a:115c:a1e0::c632:5a6e"
+      "ansible_host": "fd7a:115c:a1e0::bf2b:2c33"
       "ansible_port": 22
       "ansible_user": "bine"
       "id": 10
@@ -11,6 +11,10 @@
           "prefix": "fd74:6a6f:3030:10::/64"
         "public":
           "prefix": "2a01:4f8:120:7710::/64"
+      "wan":
+        "extension":
+          "enabled": false
+          "prefix": null
       "wireguard":
         "address": "fd74:6a6f:3030:70::10/128"
         "connection_to_peers_ip_protocol": "ipv6"
@@ -27,6 +31,10 @@
           "prefix": "fd74:6a6f:3030:12::/64"
         "public":
           "prefix": "2a01:4f8:120:7712::/64"
+      "wan":
+        "extension":
+          "enabled": true
+          "prefix": "d74:6a6f:3030:e1::/64"
       "wireguard":
         "address": "fd74:6a6f:3030:70::12/128"
         "connection_to_peers_ip_protocol": "ipv6"
@@ -41,6 +49,10 @@
           "prefix": "fd74:6a6f:3030:11::/64"
         "public":
           "prefix": "2a01:4f8:120:7711::/64"
+      "wan":
+        "extension":
+          "enabled": true
+          "prefix": "d74:6a6f:3030:e1::/64"
       "wireguard":
         "address": "fd74:6a6f:3030:70::11/128"
         "connection_to_peers_ip_protocol": "ipv6"
@@ -55,12 +67,16 @@
           "prefix": "fd74:6a6f:3030:13::/64"
         "public":
           "prefix": "2a01:4f8:120:7713::/64"
+      "wan":
+        "extension":
+          "enabled": true
+          "prefix": "d74:6a6f:3030:e1::/64"
       "wireguard":
         "address": "fd74:6a6f:3030:70::13/128"
         "connection_to_peers_ip_protocol": "ipv6"
     "kenari":
       "ansible_become": true
-      "ansible_host": "fd7a:115c:a1e0::522b:4267"
+      "ansible_host": "fd7a:115c:a1e0::7f2b:9f24"
       "ansible_port": 22
       "ansible_user": "bine"
       "id": 14
@@ -69,6 +85,10 @@
           "prefix": "fd74:6a6f:3030:14::/64"
         "public":
           "prefix": "2a01:4f8:120:7714::/64"
+      "wan":
+        "extension":
+          "enabled": true
+          "prefix": "d74:6a6f:3030:e2::/64"
       "wireguard":
         "address": "fd74:6a6f:3030:70::14/128"
         "connection_to_peers_ip_protocol": "ipv4"

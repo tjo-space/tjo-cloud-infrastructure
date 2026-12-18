@@ -10,7 +10,7 @@ resource "authentik_user" "service_account" {
   name     = each.value.fqdn
 
   type = "service_account"
-  path = "postgresql.tjo.cloud"
+  path = "network.tjo.cloud"
 
   groups = [
     data.authentik_group.monitoring_publisher.id,

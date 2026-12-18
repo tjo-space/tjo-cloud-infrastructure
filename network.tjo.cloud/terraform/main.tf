@@ -16,8 +16,8 @@ locals {
         cloud_provider = "proxmox"
         service_name   = "network.tjo.cloud"
         service_account = {
-          username = authentik_user.service_account[k].username
-          password = authentik_token.service_account[k].key
+          username = ""
+          password = ""
         }
         tailscale = {
           key = tailscale_tailnet_key.this.key
@@ -171,6 +171,13 @@ resource "local_file" "ansible_vars" {
 }
 
 resource "local_file" "ansible_secrets" {
-  content  = yamlencode({})
+  content = yamlencode({
+    service_accounts = {
+      for k, v in local.nodes_deployed : k => {
+        username = authentik_user.service_account[k].username
+        password = authentik_token.service_account[k].key
+      }
+    }
+  })
   filename = "${path.module}/../ansible/vars.terraform.secrets.yaml"
 }

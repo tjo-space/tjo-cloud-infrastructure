@@ -6,6 +6,21 @@
       - prometheus-bird-exporter
     state: present
 
+- name: Configure prometheus-bird-exporter
+  ansible.builtin.copy:
+    content: |
+      # Set the command-line arguments to pass to the server.
+      # Due to shell escaping, to pass backslashes for regexes, you need to double
+      # them (\\d for \d). If running under systemd, you need to double them again
+      # (\\\\d to mean \d), and escape newlines too.
+      ARGS="-bird.v2 -proto.bgp -format.new"
+    dest: /etc/default/prometheus-bird-exporter
+
+- name: Restart prometheus-bird-exporter
+  ansible.builtin.systemd:
+    name: prometheus-bird-exporter
+    state: restarted
+
 - name: Generate wireguard keys
   ansible.builtin.shell:
     cmd: |

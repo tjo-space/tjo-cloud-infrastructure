@@ -17,13 +17,13 @@
       vars:
         version: "{{ tjo_cloud_version }}"
         ssh_keys: "{{ tjo_cloud_admin_ssh_keys }}"
+        metadata_override:
+          service_account: "{{ service_accounts[inventory_hostname] }}"
       tags: config-refresh
 
-    # Disable for now. Some instances were deployed without service account and are thus unable
-    #  to have observability working on them.
-    #- name: Install and Configure Observability
-    #  ansible.builtin.import_tasks:
-    #    file: tasks/observability.yaml
+    - name: Install and Configure Observability
+      ansible.builtin.import_tasks:
+        file: tasks/observability.yaml
 
     - name: Install and Configure common things
       ansible.builtin.import_tasks:

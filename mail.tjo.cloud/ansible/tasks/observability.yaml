@@ -29,3 +29,19 @@
           otelcol.receiver.prometheus.default.receiver,
         ]
       }
+
+      prometheus.scrape "bird" {
+        targets    = concat(
+          [
+            {
+              "__address__" = "127.0.0.1:9324",
+              "__metrics_path__" = "/metrics",
+              "instance" = constants.hostname,
+              "job" = "integrations/bird",
+            },
+          ],
+        )
+        forward_to = [
+          otelcol.receiver.prometheus.default.receiver,
+        ]
+      }
