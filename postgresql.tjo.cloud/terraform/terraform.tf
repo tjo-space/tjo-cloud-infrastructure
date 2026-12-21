@@ -34,7 +34,7 @@ terraform {
 }
 
 provider "authentik" {
-  url      = "https://id.cloud.internal"
+  url      = "https://id.tjo.cloud"
   token    = var.authentik_token
   insecure = true
 }

@@ -97,6 +97,15 @@ users = [
     connection_limit = 200
     databases        = [{ name = "mail.tjo.cloud_stalwart_v1", connection_limit = 200 }]
   },
+  ##
+  # LOAF TOWN
+  ##
+  {
+    node             = "nevaroo-one"
+    name             = "id.loaf.town"
+    connection_limit = 1400
+    databases        = [{ name = "id.loaf.town", connection_limit = 1400 }]
+  },
 ]
 
 administrators = [
