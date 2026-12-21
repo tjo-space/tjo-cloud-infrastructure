@@ -19,7 +19,7 @@ host have _next hop_ as the local router. Which can then do DNS, NTP, BGP and fu
 # Subnets
 
 - network.tjo.cloud where `fd74:6a6f:3030:/48` and `2a01:4f8:120:7700::/56` subnets are used.
-- [k8s.tjo.cloud](../k8s.tjo.cloud/README.md) where the `fd6a:c03e:24d3::/48` subnet are being used.
+- [k8s.tjo.cloud](../k8s.tjo.cloud/README.md) where the `fd9b:7c3d:7f6a::/48` subnet are being used.
 
 ## network.tjo.cloud
 
