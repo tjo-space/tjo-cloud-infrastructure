@@ -3,7 +3,6 @@
     name: network-tjo-cloud-peer
     tasks_from: "setup"
   tags:
-    - config-reload
     - network
 
 - name: Setup Network Wireguard and BGP peer
@@ -48,7 +47,6 @@
           wireguard_address: "fd74:6a6f:3030:70::14/128"
           wireguard_public_key: "xgBr4OaEEf9RVT5C0keOm3m+ZgJlCYX3JgyfGkuQfQY="
   tags:
-    - config-reload
     - network
 
 - name: Install valkey
