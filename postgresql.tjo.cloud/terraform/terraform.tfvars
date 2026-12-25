@@ -103,8 +103,14 @@ users = [
   {
     node             = "nevaroo-one"
     name             = "id.loaf.town"
-    connection_limit = 1400
-    databases        = [{ name = "id.loaf.town", connection_limit = 1400 }]
+    connection_limit = 100
+    databases        = [{ name = "id.loaf.town", connection_limit = 100 }]
+  },
+  {
+    node             = "nevaroo-one"
+    name             = "mastodon.loaf.town"
+    connection_limit = 100
+    databases        = [{ name = "mastodon.loaf.town", connection_limit = 100 }]
   },
 ]
 
